@@ -1,100 +1,98 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import * as React from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useTheme } from "next-themes";
+import { FEATURED_STATIONS } from "@/data/featured-stations";
+import { Card } from "@/components/ui/card";
+
+const StationMap = dynamic(
+  () => import("@/components/map/station-map").then((m) => m.StationMap),
+  { ssr: false, loading: () => <div className="h-[440px] w-full animate-pulse rounded-2xl bg-muted/40" /> },
+);
+
+const DISMISS_KEY = "marina-risk:hero-dismissed";
+
+export default function HomePage() {
+  const { resolvedTheme } = useTheme();
+  const [dismissed, setDismissed] = React.useState(true); // start hidden to avoid flash
+
+  React.useEffect(() => {
+    setDismissed(localStorage.getItem(DISMISS_KEY) === "true");
+  }, []);
+
+  const dismiss = () => {
+    localStorage.setItem(DISMISS_KEY, "true");
+    setDismissed(true);
+  };
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="container space-y-10 py-10">
+      {!dismissed && (
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-border/50 bg-muted/40 px-4 py-2.5 text-sm text-muted-foreground">
+          <p className="min-w-0">
+            Pick a station, choose a departure window, and get a{" "}
+            <span className="font-medium text-risk-low">low</span> /{" "}
+            <span className="font-medium text-risk-med">medium</span> /{" "}
+            <span className="font-medium text-risk-high">high</span>{" "}
+            risk score combining tides, currents, wind, and active marine alerts.
+          </p>
+          <button
+            onClick={dismiss}
+            aria-label="Dismiss"
+            className="shrink-0 rounded-md p-1 opacity-60 hover:bg-accent hover:opacity-100"
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      )}
+
+      <section className="space-y-4">
+        <div className="flex items-end justify-between">
+          <div>
+            <h2 className="text-xl font-semibold">Coastal stations</h2>
+            <p className="text-sm text-muted-foreground">Tap a marker or use the search to begin.</p>
+          </div>
+          <span className="hidden text-xs text-muted-foreground sm:inline">
+            Press <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd> anywhere
+          </span>
+        </div>
+        <StationMap theme={resolvedTheme === "light" ? "light" : "dark"} />
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Featured marinas &amp; harbors</h2>
+        <p className="text-sm text-muted-foreground">
+          24 curated picks &mdash; search{" "}
+          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>{" "}
+          for 1,000+ NOAA CO-OPS stations nationwide.
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_STATIONS.map((s) => (
+            <Link key={s.id} href={`/station/${s.id}`} className="group">
+              <Card className="flex h-full items-center justify-between gap-4 p-4 transition group-hover:border-primary/40 group-hover:shadow-md">
+                <div className="min-w-0">
+                  <div className="truncate font-medium">{s.name}</div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    #{s.id} · {s.lat.toFixed(2)}, {s.lng.toFixed(2)}
+                  </div>
+                </div>
+                <span className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground">→</span>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-border/60 pt-6 text-xs text-muted-foreground">
+        <p>
+          Data sources: NOAA CO-OPS Tides &amp; Currents, NWS forecast &amp; alerts, sunrise-sunset.org.
+          Map tiles © OpenStreetMap contributors, © CARTO. This is a portfolio prototype — never the
+          sole input to a go/no-go decision.
+        </p>
       </footer>
     </div>
   );

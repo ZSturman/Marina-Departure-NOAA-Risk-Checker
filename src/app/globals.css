@@ -2,26 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    --background: 210 40% 98%;
+    --foreground: 215 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 12%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 215 30% 12%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 199 89% 95%;
+    --accent-foreground: 199 89% 28%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 199 89% 48%;
+    --radius: 0.85rem;
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+    --risk-low: 152 70% 42%;
+    --risk-med: 38 95% 52%;
+    --risk-high: 0 84% 58%;
+  }
+
+  .dark {
+    --background: 215 35% 7%;
+    --foreground: 210 40% 96%;
+    --card: 215 32% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 215 32% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 199 89% 56%;
+    --primary-foreground: 215 35% 7%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 215 28% 14%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 199 70% 22%;
+    --accent-foreground: 199 89% 88%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 199 89% 56%;
+
+    --risk-low: 152 60% 48%;
+    --risk-med: 38 95% 56%;
+    --risk-high: 0 80% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .gradient-low {
+    background: radial-gradient(
+        circle at 20% 0%,
+        hsl(152 70% 50% / 0.35),
+        transparent 60%
+      ),
+      linear-gradient(135deg, hsl(190 80% 38%), hsl(160 70% 32%));
+  }
+  .gradient-med {
+    background: radial-gradient(
+        circle at 20% 0%,
+        hsl(38 95% 60% / 0.4),
+        transparent 60%
+      ),
+      linear-gradient(135deg, hsl(28 90% 48%), hsl(12 80% 42%));
+  }
+  .gradient-high {
+    background: radial-gradient(
+        circle at 20% 0%,
+        hsl(0 84% 65% / 0.4),
+        transparent 60%
+      ),
+      linear-gradient(135deg, hsl(355 80% 45%), hsl(335 70% 32%));
+  }
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 }
